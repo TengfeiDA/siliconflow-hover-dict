@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="row title">
+        <strong>Hover Dictionary</strong>
+        <span id="origin" class="origin"></span>
+      </div>
+
+      <label class="row toggle">
+        <input type="checkbox" id="toggle" />
+        <span>Enable on this site</span>
+      </label>
+
+      <div class="row sec">Vocabulary book</div>
+      <div class="row stats">
+        <span id="stats">—</span>
+      </div>
+      <div class="row buttons">
+        <button id="exportMd">Export .md</button>
+        <button id="exportJson">Export .json</button>
+      </div>
+      <div class="row buttons">
+        <button id="clear" class="danger">Clear all</button>
+      </div>
+
+      <div class="row">
+        <a href="#" id="openOptions">Open settings →</a>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

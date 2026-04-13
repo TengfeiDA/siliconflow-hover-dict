@@ -1,0 +1,96 @@
+.sf-hover-root {
+  all: initial;
+}
+
+.sf-hover-box {
+  position: fixed;
+  z-index: 2147483000;
+  max-width: 340px;
+  min-width: 180px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(20, 20, 22, 0.72);
+  color: #f5f5f7;
+  font: 13px/1.45 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 120ms ease, transform 120ms ease, border-color 200ms;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.sf-hover-box.sf-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sf-hover-box.sf-saved {
+  border-color: rgba(80, 220, 120, 0.9);
+}
+
+.sf-hover-word {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-right: 6px;
+}
+
+.sf-hover-phonetic {
+  font-size: 12px;
+  color: #c9c9d1;
+  font-style: italic;
+}
+
+.sf-hover-def {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  color: #eaeaf0;
+}
+
+.sf-hover-meta {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #8a8a95;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  line-height: 1.35;
+}
+.sf-hover-meta .sf-hover-model {
+  color: #a4b8e8;
+}
+.sf-hover-meta .sf-hover-latency {
+  color: #c9c9d1;
+  margin-left: 6px;
+}
+
+.sf-hover-footer {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #9a9aa5;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sf-hover-badge {
+  font-size: 10px;
+  color: #9a9aa5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.sf-hover-loading {
+  color: #9a9aa5;
+  font-style: italic;
+}
+
+.sf-hover-error {
+  color: #ff9a9a;
+}

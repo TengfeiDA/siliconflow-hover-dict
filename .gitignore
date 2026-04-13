@@ -1,0 +1,9 @@
+# Never commit these
+.DS_Store
+*.pem
+*.crx
+*.zip
+
+# Local dev
+node_modules/
+.env

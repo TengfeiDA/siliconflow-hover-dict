@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Hover Dictionary — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>SiliconFlow Hover Dictionary</h1>
+      <p class="sub">
+        本插件纯前端直连
+        <code>api.siliconflow.cn</code>，API Key 仅保存在本机
+        <code>chrome.storage.local</code>，不会同步到任何 Google 账号或第三方。
+      </p>
+
+      <section>
+        <label>API Key</label>
+        <div class="row">
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+          <button id="toggleKey" type="button">显示</button>
+        </div>
+        <p class="hint">从 <a href="https://cloud.siliconflow.cn" target="_blank" rel="noopener">cloud.siliconflow.cn</a> 获取。</p>
+      </section>
+
+      <section>
+        <label>Model</label>
+        <div class="row">
+          <input type="text" id="model" />
+          <select id="modelPreset">
+            <option value="">— 快捷 —</option>
+          </select>
+        </div>
+      </section>
+
+      <section>
+        <label>Temperature <span id="tempVal">0.2</span></label>
+        <input type="range" id="temperature" min="0" max="1" step="0.05" value="0.2" />
+      </section>
+
+      <section class="actions">
+        <button id="save">保存</button>
+        <button id="test" type="button">测试连接</button>
+        <span id="status"></span>
+      </section>
+
+      <section>
+        <h2>模型延迟对比</h2>
+        <p class="hint">
+          对勾选的模型并发发送一条"上下文释义"请求，测量从发出到收到完整响应的总耗时并展示回答。
+          结果自动保存，重新打开设置页仍可查看；只有点"重置结果"才清空。
+          建议从<b>推荐</b>集开始。并发数过高可能触发硅基流动限流（HTTP 429）。
+        </p>
+
+        <!-- ① 可编辑 Prompt -->
+        <details id="benchPromptDetails" class="prompt-editor">
+          <summary>测试用 Prompt <span class="prompt-badge" id="promptBadge">默认</span></summary>
+          <div class="prompt-fields">
+            <label class="prompt-label">System</label>
+            <textarea id="benchSystem" rows="3" spellcheck="false"></textarea>
+            <label class="prompt-label">User</label>
+            <textarea id="benchUser" rows="6" spellcheck="false"></textarea>
+            <div class="row" style="margin-top:8px;">
+              <button id="benchPromptReset" type="button">还原默认</button>
+              <button id="benchPromptSave" type="button" class="primary">保存 Prompt</button>
+              <span id="promptStatus"></span>
+            </div>
+          </div>
+        </details>
+
+        <!-- ② 选模型 + 运行控制 -->
+        <div class="row" style="margin-top:12px;">
+          <label class="inline">并发
+            <input type="number" id="benchConcurrency" min="1" max="8" value="4" style="width:60px;" />
+          </label>
+          <button id="benchSelectRecommended" type="button">选中推荐</button>
+          <button id="benchSelectAll" type="button">全选</button>
+          <button id="benchSelectNone" type="button">全不选</button>
+          <button id="benchSelectUntested" type="button">只选未测过</button>
+        </div>
+        <div class="row">
+          <button id="benchRun" type="button" class="primary">开始测速</button>
+          <button id="benchCancel" type="button" disabled>取消</button>
+          <button id="benchClear" type="button">重置结果</button>
+          <span id="benchStatus"></span>
+        </div>
+
+        <!-- ③ 模型清单（每行含"选用"按钮） -->
+        <div id="benchList" class="bench-list"></div>
+
+        <!-- ④ 结果表格 -->
+        <h3 class="sub-h">结果（按耗时升序）</h3>
+        <table id="benchTable" class="bench-table">
+          <thead>
+            <tr>
+              <th style="width:200px;">模型</th>
+              <th style="width:68px;">耗时</th>
+              <th style="width:56px;">Tokens</th>
+              <th style="width:68px;">状态</th>
+              <th>模型回答</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>已启用的站点</h2>
+        <ul id="origins"></ul>
+        <p class="hint">在网页右上角点击扩展图标即可为当前站点启用 / 关闭。</p>
+      </section>
+    </div>
+    <script src="models.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
